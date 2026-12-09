@@ -13,6 +13,7 @@ Cryptbrew is business Bitcoin invoicing and tax-ready payment tracking for SMBs.
 | `cryptbrew_links` | Official URLs |
 | `cryptbrew_how_it_works` | Invoice / payment / forwarding flow |
 | `cryptbrew_lock_info` | CryptBrew Lock only (separate Mac app) |
+| `cryptbrew_receipts_branding` | Merchant receipts and store branding: email receipts, store logo (small-business accounts), payout-sent email destination, invoice cancel, 48h invoice / swap timing |
 | `cryptbrew_faq` | FAQ lookup (`question` argument) |
 | `cryptbrew_health` | Live GET health probes |
 | `cryptbrew_contact` | Support and contact channels |

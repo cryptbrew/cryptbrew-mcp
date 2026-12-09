@@ -10,6 +10,7 @@ import {
   LINKS,
   LOCK_INFO,
   PRICING,
+  RECEIPTS_BRANDING,
   formatFaqAnswer,
 } from "./content.js";
 import { checkAllHealth, formatHealthReport } from "./health.js";
@@ -96,6 +97,15 @@ export function createServer(): McpServer {
       const results = await checkAllHealth();
       return textResult(formatHealthReport(results));
     },
+  );
+
+  server.registerTool(
+    "cryptbrew_receipts_branding",
+    {
+      description:
+        "Cryptbrew merchant receipts and store branding: email receipts, store logo (small-business accounts), payout-sent email destination, invoice cancel and 48h invoice / altcoin swap timing.",
+    },
+    async () => textResult(RECEIPTS_BRANDING),
   );
 
   server.registerTool(

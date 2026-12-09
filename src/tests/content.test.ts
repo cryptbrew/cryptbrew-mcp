@@ -7,6 +7,7 @@ import {
   LINKS,
   LOCK_INFO,
   PRICING,
+  RECEIPTS_BRANDING,
   faqEntries,
   formatFaqAnswer,
   matchFaq,
@@ -60,8 +61,8 @@ describe("product content", () => {
 });
 
 describe("faq", () => {
-  it("loads 8–15 FAQ entries", () => {
-    assert.ok(faqEntries.length >= 8 && faqEntries.length <= 15);
+  it("loads 8–25 FAQ entries", () => {
+    assert.ok(faqEntries.length >= 8 && faqEntries.length <= 25);
   });
 
   it("matches fee-related questions", () => {
@@ -79,5 +80,35 @@ describe("faq", () => {
     const text = formatFaqAnswer("How do I get support?");
     assert.match(text, /Matched FAQ/);
     assert.match(text, /support@cryptbrew\.com|WhatsApp/i);
+  });
+});
+
+describe("receipts and store branding", () => {
+  it("covers email receipt, store logo, payout destination and cancel", () => {
+    assert.match(RECEIPTS_BRANDING, /Email receipt/);
+    assert.match(RECEIPTS_BRANDING, /Processing fee \(1%\)/);
+    assert.match(RECEIPTS_BRANDING, /Settings > Account > Store logo/);
+    assert.match(RECEIPTS_BRANDING, /Powered by Cryptbrew/);
+    assert.match(RECEIPTS_BRANDING, /via Cryptbrew/);
+    assert.match(RECEIPTS_BRANDING, /Sent to Lightning address/);
+    assert.match(RECEIPTS_BRANDING, /120 minutes/);
+    assert.match(RECEIPTS_BRANDING, /48 hours/);
+  });
+
+  it("does not mix CryptBrew Lock into receipts copy", () => {
+    assert.doesNotMatch(RECEIPTS_BRANDING, /lock/i);
+  });
+
+  it("FAQ answers receipt, logo, payout and cancel questions", () => {
+    const cases: Array<[string, RegExp]> = [
+      ["Can I email a receipt to my customer?", /Email receipt/],
+      ["How do I add my store logo to receipts?", /Store logo/],
+      ["Does the payout sent email show the lightning address?", /Sent to Lightning address/],
+      ["How do I cancel an invoice?", /Cancel invoice/],
+    ];
+    for (const [q, re] of cases) {
+      const hits = matchFaq(q);
+      assert.ok(hits.some((h) => re.test(h.answer)), `no match for: ${q}`);
+    }
   });
 });
