@@ -101,8 +101,10 @@ Email receipt
 Store logo (small-business accounts only)
 - Set it in the iOS app: Settings > Account > Store logo.
 - Upload a PNG or JPEG up to 1 MB. Cryptbrew resizes it to fit 400 px.
-- On that business's receipt emails, the logo appears above the store name, a small "Powered by Cryptbrew" line is in the footer, and the email comes from "<Store name> via Cryptbrew". Without a logo, the store name leads the header.
+- On that business's receipt emails, the logo appears above the store name, a small "Powered by Cryptbrew" line is in the footer, and the email comes from "<Store name>". Without a logo, the store name leads the header.
 - Individual accounts do not have the store logo option and keep the standard Cryptbrew header.
+- You can upload up to 5 logos per account every 24 hours. Each upload is checked automatically for inappropriate content and for looking like another company's brand; if it is rejected, the app explains why and you can choose a different image. If a logo is removed by Cryptbrew, new uploads are paused for 24 hours.
+- Business receipt emails have a "Report this receipt" link in the footer. Anyone who gets the receipt can use it to report a problem with the store's logo, without logging in; the report goes to Cryptbrew support.
 - API: PUT /store-logo (upload), GET /store-logo (info), DELETE /store-logo (remove)
 
 Payout-sent email

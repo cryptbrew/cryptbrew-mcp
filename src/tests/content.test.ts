@@ -89,7 +89,9 @@ describe("receipts and store branding", () => {
     assert.match(RECEIPTS_BRANDING, /Processing fee \(1%\)/);
     assert.match(RECEIPTS_BRANDING, /Settings > Account > Store logo/);
     assert.match(RECEIPTS_BRANDING, /Powered by Cryptbrew/);
-    assert.match(RECEIPTS_BRANDING, /via Cryptbrew/);
+    assert.doesNotMatch(RECEIPTS_BRANDING, /via Cryptbrew/);
+    assert.match(RECEIPTS_BRANDING, /5 logos per account every 24 hours/);
+    assert.match(RECEIPTS_BRANDING, /Report this receipt/);
     assert.match(RECEIPTS_BRANDING, /Sent to Lightning address/);
     assert.match(RECEIPTS_BRANDING, /120 minutes/);
     assert.match(RECEIPTS_BRANDING, /48 hours/);
