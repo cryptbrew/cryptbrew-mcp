@@ -89,6 +89,31 @@ Product page: https://www.cryptbrew.com/lock/
 
 Price: $9.99 after trial.`;
 
+export const RECEIPTS_BRANDING = `Receipts and store branding in Cryptbrew (Bitcoin invoicing):
+
+Email receipt
+- In the iOS app, tap Email receipt on the paid invoice screen, or open Payment History, tap the payment, and choose Email receipt.
+- Enter the customer's email address. Cryptbrew emails a styled HTML receipt from the server (no file to open).
+- The receipt shows line items, subtotal, tax, tip, a "Processing fee (1%)" row, and the total in sats and USD.
+- It also shows the payment method: Lightning, On-chain Bitcoin, or Swap (coin), for example Swap (Litecoin).
+- API: POST /invoices/{id}/email-receipt
+
+Store logo (small-business accounts only)
+- Set it in the iOS app: Settings > Account > Store logo.
+- Upload a PNG or JPEG up to 1 MB. Cryptbrew resizes it to fit 400 px.
+- On that business's receipt emails, the logo appears above the store name, a small "Powered by Cryptbrew" line is in the footer, and the email comes from "<Store name> via Cryptbrew". Without a logo, the store name leads the header.
+- Individual accounts do not have the store logo option and keep the standard Cryptbrew header.
+- API: PUT /store-logo (upload), GET /store-logo (info), DELETE /store-logo (remove)
+
+Payout-sent email
+- Shows the destination the payout went to: "Sent to Lightning address" (full Lightning address) or "Sent to Bitcoin address" (full Bitcoin address). A destination is shown only for a rail that was sent.
+
+Invoices and cancelling
+- A Charge invoice is a single invoice that stays open for 48 hours. Lightning, on-chain Bitcoin and altcoin swaps all pay that same invoice.
+- Altcoin swaps pay it over Lightning when possible (usually about 5-15 minutes after the deposit is seen), otherwise on-chain (usually about 10-30 minutes).
+- Merchants can cancel an open invoice with Cancel invoice in the app. Cancelled is shown separately from Expired.
+- Idle invoices that live 12 hours or longer are auto-cancelled after 120 minutes with no payment and no swap started. Nothing is cancelled once a payment is detected; if a swap started, the invoice keeps its full 48 hours unless the swap ends without coins.`;
+
 export const CONTACT = `Contact Cryptbrew:
 - Support email: support@cryptbrew.com
 - Setup visits: hello@cryptbrew.com

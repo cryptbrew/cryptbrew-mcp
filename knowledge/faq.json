@@ -85,7 +85,89 @@
       "checkout"
     ]
   },
+    {
+    "id": "email-receipt",
+    "question": "Can I email a receipt to my customer?",
+    "answer": "Yes. In the Cryptbrew iOS app, tap Email receipt on the paid invoice screen, or open Payment History, tap the payment, and choose Email receipt. Enter the customer's email address and Cryptbrew sends a styled HTML receipt from the server (no file to open). The receipt shows the line items, subtotal, tax, tip, a Processing fee (1%) row, and the total in sats and USD, plus the payment method: Lightning, On-chain Bitcoin, or Swap (coin), for example Swap (Litecoin). Small-business accounts can show their store name and logo at the top. API: POST /invoices/{id}/email-receipt.",
+    "keywords": [
+      "email receipt",
+      "receipt",
+      "receipts",
+      "send receipt",
+      "customer receipt",
+      "receipt email",
+      "email-receipt",
+      "processing fee",
+      "payment method"
+    ]
+  },
   {
+    "id": "store-logo",
+    "question": "Can I put my store logo and store name on receipts?",
+    "answer": "Yes, on small-business accounts. In the Cryptbrew iOS app go to Settings > Account > Store logo and upload a PNG or JPEG (up to 1 MB); Cryptbrew resizes it to fit 400 px. On that business's receipt emails the logo appears above the store name, a small Powered by Cryptbrew line is in the footer, and the email comes from \"<Store name> via Cryptbrew\". Without a logo, the store name leads the header. Individual accounts do not have the store logo option and keep the standard Cryptbrew header. API: PUT, GET and DELETE /store-logo.",
+    "keywords": [
+      "store logo",
+      "logo",
+      "branding",
+      "store branding",
+      "store name",
+      "business logo",
+      "powered by cryptbrew",
+      "via cryptbrew",
+      "receipt header",
+      "store-logo"
+    ]
+  },
+  {
+    "id": "payout-email-destination",
+    "question": "Does the payout-sent email show where my payout was sent?",
+    "answer": "Yes. The payout-sent email includes the destination it was paid to: Sent to Lightning address (the full Lightning address) for a Lightning payout, or Sent to Bitcoin address (the full Bitcoin address, with the first and last 6 characters bold in the HTML version) for an on-chain payout. A destination is shown only for a rail that was actually sent.",
+    "keywords": [
+      "payout email",
+      "payout sent",
+      "payout-sent",
+      "destination",
+      "sent to",
+      "lightning address",
+      "bitcoin address",
+      "payout address"
+    ]
+  },
+  {
+    "id": "invoice-cancel",
+    "question": "How do I cancel an invoice, and when does Cryptbrew cancel one automatically?",
+    "answer": "Merchants can cancel an open invoice themselves with Cancel invoice in the app; it then shows as Cancelled, which is separate from Expired. Cryptbrew also auto-cancels an idle invoice after 120 minutes with no payment and no swap started, but only for invoices that live 12 hours or longer. An invoice is never cancelled once a payment is detected; if a swap started, it keeps its full 48 hours unless the swap ends without any coins being sent.",
+    "keywords": [
+      "cancel",
+      "cancel invoice",
+      "cancelled",
+      "canceled",
+      "auto-cancel",
+      "auto cancel",
+      "idle",
+      "120 minutes",
+      "expired"
+    ]
+  },
+  {
+    "id": "invoice-48h-swaps",
+    "question": "How long does an invoice stay open, and how long do altcoin swaps take?",
+    "answer": "A Charge invoice is a single invoice that stays open for 48 hours; Lightning, on-chain Bitcoin and altcoin swaps all pay that same invoice. An altcoin swap pays the invoice over Lightning when possible, which usually takes about 5 to 15 minutes after the deposit is seen. Otherwise the swap pays the invoice on-chain, which usually takes about 10 to 30 minutes.",
+    "keywords": [
+      "48 hours",
+      "48h",
+      "invoice expiry",
+      "how long",
+      "swap time",
+      "swap timing",
+      "altcoin swap",
+      "5-15",
+      "10-30",
+      "litecoin",
+      "trocador"
+    ]
+  },
+{
     "id": "lock",
     "question": "What is CryptBrew Lock?",
     "answer": "CryptBrew Lock is a separate Mac lock-screen product from Cryptbrew LLC (not the Cryptbrew iOS invoicing app). It supports Touch ID and an optional failed-auth photo plus email alert. Notarized, Apple silicon (arm64). Install: brew tap cryptbrew/tap && brew install --cask cryptbrew-lock (tap https://github.com/cryptbrew/homebrew-tap). Price $9.99 after trial.",
